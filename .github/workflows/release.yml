@@ -11,7 +11,7 @@ jobs:
     env:
       SUNSHIFT_REPOSITORY: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Check tag and prepare tools

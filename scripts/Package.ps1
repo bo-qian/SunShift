@@ -20,17 +20,17 @@ $stage = Join-Path $exe.DirectoryName ("package-"+[Guid]::NewGuid().ToString('N'
 New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item -LiteralPath $exe.FullName -Destination "$stage\SunShift.exe"
 Copy-Item -LiteralPath $exe.FullName -Destination "$dest\$base.exe"
-foreach ($name in 'LICENSE','GeoNames.txt','THIRD_PARTY_NOTICES.md','PRIVACY.md','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','README.md','README.zh-CN.md'){
+foreach ($name in 'LICENSE','CHANGELOG.md','README.md','README.zh-CN.md'){
     Copy-Item -LiteralPath (Join-Path $root $name) -Destination $stage
 }
-foreach ($name in 'docs\RELEASE.md','assets\SunShift.svg','assets\screenshots\dark.png','assets\screenshots\light.png','assets\screenshots\advanced.png'){
+foreach ($name in 'docs\RELEASE.md','docs\GeoNames.txt','docs\THIRD_PARTY_NOTICES.md','docs\PRIVACY.md','.github\SECURITY.md','.github\CONTRIBUTING.md','assets\SunShift.svg','assets\screenshots\dark.png','assets\screenshots\light.png','assets\screenshots\advanced.png'){
     $file = Join-Path $stage $name
     New-Item -ItemType Directory -Force -Path (Split-Path $file) | Out-Null
     Copy-Item -LiteralPath (Join-Path $root $name) -Destination $file
 }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($stage,"$dest\$base-portable.zip",[IO.Compression.CompressionLevel]::Optimal,$false)
-& $Compiler /Q "/DSource=$stage" "/DVersion=$version" "/DOutput=$dest" "$root\installer\SunShift.iss"
+& $Compiler /Q "/DSource=$stage" "/DVersion=$version" "/DOutput=$dest" "$PSScriptRoot\SunShift.iss"
 if ($LASTEXITCODE) {throw 'Inno Setup failed'}
 $artifacts = "$base.exe","$base-portable.zip","$base-setup.exe"
 $artifacts | ForEach-Object {

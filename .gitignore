@@ -3,7 +3,7 @@
 *.pdb
 *.log
 *.user
-/installer/Output/
+/scripts/Output/
 .vs/
 .idea/
 .DS_Store

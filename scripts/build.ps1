@@ -5,7 +5,7 @@ param(
     [string]$Compiler
 )
 $ErrorActionPreference = 'Stop'
-Push-Location $PSScriptRoot
+Push-Location (Split-Path $PSScriptRoot)
 $previous = $env:CARGO_TARGET_DIR
 $oldPath = $env:Path
 try {
@@ -22,8 +22,8 @@ try {
     Get-Item "$env:CARGO_TARGET_DIR\release\SunShift.exe" | Select-Object FullName, Length
     if ($Package) {
         if (!$OutputDir) { $OutputDir = Join-Path $env:CARGO_TARGET_DIR 'dist' }
-        & "$PSScriptRoot\scripts\New-Notices.ps1" -Check
-        & "$PSScriptRoot\scripts\Package.ps1" -Binary "$env:CARGO_TARGET_DIR\release\SunShift.exe" -OutputDir $OutputDir -Compiler $Compiler
+        & "$PSScriptRoot\New-Notices.ps1" -Check
+        & "$PSScriptRoot\Package.ps1" -Binary "$env:CARGO_TARGET_DIR\release\SunShift.exe" -OutputDir $OutputDir -Compiler $Compiler
     }
 } finally {
     $env:CARGO_TARGET_DIR = $previous

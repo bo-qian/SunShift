@@ -64,6 +64,6 @@ Settings commands apply immediately. Use a complete city name or pinyin. Specify
 
 ## Support and development
 
-Review the [privacy notes](PRIVACY.md) before sharing diagnostics. When you request an update check, SunShift looks up the latest stable release through the GitHub API. It asks before opening a newer release in your browser. No automatic downloads or installation. An unlinked local build keeps repository actions unavailable. For build, packaging, CI and validation instructions see [Maintainer guide](docs/RELEASE.md).
+Review the [privacy notes](docs/PRIVACY.md) before sharing diagnostics. When you request an update check, SunShift looks up the latest stable release through the GitHub API. It asks before opening a newer release in your browser. No automatic downloads or installation. An unlinked local build keeps repository actions unavailable. For build, packaging, CI and validation instructions see [Maintainer guide](docs/RELEASE.md).
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [GeoNames](GeoNames.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [GeoNames](docs/GeoNames.txt) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md)

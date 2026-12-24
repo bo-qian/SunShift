@@ -29,5 +29,5 @@ jobs:
       - name: Release build and read-only smoke tests
         shell: pwsh
         run: |
-          ./build.ps1 -TargetDir "$env:RUNNER_TEMP/build"
+          ./scripts/build.ps1 -TargetDir "$env:RUNNER_TEMP/build"
           ./tests/Smoke.ps1 -Binary "$env:RUNNER_TEMP/build/release/SunShift.exe"

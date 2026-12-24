@@ -20,10 +20,10 @@ try {
             [void]$doc.Append("`n~~~~~text`n$text`n~~~~~`n")
         }
     }
-    $dest = Join-Path (Get-Location) 'THIRD_PARTY_NOTICES.md'
+    $dest = Join-Path (Get-Location) 'docs/THIRD_PARTY_NOTICES.md'
     $content = $doc.ToString().Replace("`r`n","`n")
     if ($Check) {
-        if ([IO.File]::ReadAllText($dest).Replace("`r`n","`n") -cne $content) {throw 'Regenerate THIRD_PARTY_NOTICES.md after checking the dependency licenses.'}
+        if ([IO.File]::ReadAllText($dest).Replace("`r`n","`n") -cne $content) {throw 'Regenerate docs/THIRD_PARTY_NOTICES.md after checking the dependency licenses.'}
     } else {
         [IO.File]::WriteAllText($dest,$content,[Text.UTF8Encoding]::new($false))
     }

@@ -23,6 +23,6 @@ SunShift 在电脑上计算日出日落并匹配城市，无遥测，不会自�
 
 ## Issue reports · 问题反馈
 
-Public issues and attachments are visible to others. Share a sample city and a cropped screenshot when possible. For sensitive issues, see [Security](SECURITY.md).
+Public issues and attachments are visible to others. Share a sample city and a cropped screenshot when possible. For sensitive issues, see [Security](../.github/SECURITY.md).
 
-公开问题及附件对其他人可见。建议使用示例城市并裁剪截图。涉及安全问题请参阅[安全反馈](SECURITY.md)。
+公开问题及附件对其他人可见。建议使用示例城市并裁剪截图。涉及安全问题请参阅[安全反馈](../.github/SECURITY.md)。

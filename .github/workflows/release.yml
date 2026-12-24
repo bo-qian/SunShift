@@ -26,7 +26,7 @@ jobs:
       - name: Package and check artifacts
         shell: pwsh
         run: |
-          ./build.ps1 -TargetDir "$env:RUNNER_TEMP/build" -Package -OutputDir "$env:RUNNER_TEMP/dist"
+          ./scripts/build.ps1 -TargetDir "$env:RUNNER_TEMP/build" -Package -OutputDir "$env:RUNNER_TEMP/dist"
           ./tests/Smoke.ps1 -Binary "$env:RUNNER_TEMP/build/release/SunShift.exe"
       - uses: actions/upload-artifact@v7
         with:

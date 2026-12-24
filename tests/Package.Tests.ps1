@@ -19,15 +19,18 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $portable=Get-ChildItem -LiteralPath $OutputDir -Filter '*-portable.zip'
 $zip=[IO.Compression.ZipFile]::OpenRead($portable.FullName)
 try {
-    $expected='SunShift.exe','LICENSE','GeoNames.txt','THIRD_PARTY_NOTICES.md','PRIVACY.md','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','README.md','README.zh-CN.md','docs/RELEASE.md','assets/SunShift.svg','assets/screenshots/dark.png','assets/screenshots/light.png','assets/screenshots/advanced.png'
+    $expected='SunShift.exe','LICENSE','docs/GeoNames.txt','docs/THIRD_PARTY_NOTICES.md','docs/PRIVACY.md','CHANGELOG.md','.github/SECURITY.md','.github/CONTRIBUTING.md','README.md','README.zh-CN.md','docs/RELEASE.md','assets/SunShift.svg','assets/screenshots/dark.png','assets/screenshots/light.png','assets/screenshots/advanced.png'
     if (Compare-Object $expected @($zip.Entries.FullName)) {throw 'Unexpected ZIP contents'}
-    foreach ($name in 'README.md','README.zh-CN.md','SECURITY.md','CONTRIBUTING.md','PRIVACY.md') {
+    foreach ($name in 'README.md','README.zh-CN.md','.github/SECURITY.md','.github/CONTRIBUTING.md','docs/PRIVACY.md') {
         $reader=[IO.StreamReader]::new($zip.GetEntry($name).Open())
         try {$content=$reader.ReadToEnd(); $links=[regex]::Matches($content,'\]\(([^)]+)\)')} finally {$reader.Dispose()}
         if ($name.StartsWith('README') -and !$content.Contains($version)) {throw "Outdated version in $name"}
         foreach ($link in $links) {
             $relative=$link.Groups[1].Value
-            if ($relative -notmatch '^(https?://|#)' -and !$zip.GetEntry($relative)) {throw "Missing packaged link $relative"}
+            if ($relative -match '^(https?://|#)') { continue }
+            $baseUri = [uri]("https://package.invalid/" + $name)
+            $entryPath = [uri]::new($baseUri, $relative).AbsolutePath.TrimStart('/')
+            if (!$zip.GetEntry($entryPath)) {throw "Missing packaged link $relative"}
         }
     }
     $entry=$zip.GetEntry('SunShift.exe').Open()

@@ -8,9 +8,9 @@ The target is Windows 11 x64. Build with PowerShell 7, Rust stable for x86_64-pc
 cargo fetch --locked
 cargo fmt --check
 cargo clippy --release --locked --all-targets -- -D warnings
-.\build.ps1 -TargetDir "$env:TEMP\SunShiftBuild"
+.\scripts\build.ps1 -TargetDir "$env:TEMP\SunShiftBuild"
 .\tests\Smoke.ps1 -Binary "$env:TEMP\SunShiftBuild\release\SunShift.exe"
-.\build.ps1 -TargetDir "$env:TEMP\SunShiftBuild" -Package -OutputDir "$env:TEMP\SunShiftArtifacts"
+.\scripts\build.ps1 -TargetDir "$env:TEMP\SunShiftBuild" -Package -OutputDir "$env:TEMP\SunShiftArtifacts"
 ```
 
 Use an empty output folder for each package. Specify `-Compiler` with the path to ISCC.exe if necessary. The build runs the test suite and compiles the executable. Packaging verifies the notices, builds the portable ZIP, standalone executable and installer, writes SHA-256 digests and compares ZIP contents with the executable. Run `scripts/New-Notices.ps1` after reviewing changes to dependencies and their licenses. Check the resulting diff, including transitive licenses.

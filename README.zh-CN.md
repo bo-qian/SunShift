@@ -64,6 +64,6 @@ SunShift 根据日出日落或自定义时间切换 Windows 系统和应用的�
 
 ## 反馈与开发
 
-反馈问题前请阅读[隐私说明](PRIVACY.md)。手动检查更新时会通过 GitHub API 查询最新正式版本，发现新版后会询问是否用浏览器打开发布页，不自动下载或安装。未关联仓库的本地构建不发出更新请求。安装 Rust stable MSVC、Visual Studio C++ 生成工具和 Windows SDK 后，在源码根目录运行 `.\build.ps1` 即可测试和构建。详情见[维护指南](docs/RELEASE.md)。
+反馈问题前请阅读[隐私说明](docs/PRIVACY.md)。手动检查更新时会通过 GitHub API 查询最新正式版本，发现新版后会询问是否用浏览器打开发布页，不自动下载或安装。未关联仓库的本地构建不发出更新请求。安装 Rust stable MSVC、Visual Studio C++ 生成工具和 Windows SDK 后，在源码根目录运行 `.\scripts\build.ps1` 即可测试和构建。详情见[维护指南](docs/RELEASE.md)。
 
-[参与开发](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [更新日志](CHANGELOG.md) · [软件许可](LICENSE) · [城市数据](GeoNames.txt) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[参与开发](.github/CONTRIBUTING.md) · [安全反馈](.github/SECURITY.md) · [更新日志](CHANGELOG.md) · [软件许可](LICENSE) · [城市数据](docs/GeoNames.txt) · [第三方声明](docs/THIRD_PARTY_NOTICES.md)

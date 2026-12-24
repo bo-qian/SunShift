@@ -4,7 +4,11 @@ fn main() {
         println!("cargo:rerun-if-changed=assets/{file}");
     }
     let mut licenses = String::new();
-    for file in ["LICENSE", "GeoNames.txt", "THIRD_PARTY_NOTICES.md"] {
+    for file in [
+        "LICENSE",
+        "docs/GeoNames.txt",
+        "docs/THIRD_PARTY_NOTICES.md",
+    ] {
         println!("cargo:rerun-if-changed={file}");
         licenses.push_str(&fs::read_to_string(file).unwrap());
         licenses.push_str("\n\n");

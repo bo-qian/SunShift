@@ -1,0 +1,33 @@
+name: Windows checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      SUNSHIFT_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check dependencies, formatting and lints
+        shell: pwsh
+        run: |
+          rustup component add rustfmt clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo fetch --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/New-Notices.ps1 -Check
+          cargo fmt --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo clippy --release --locked --all-targets -- -D warnings
+      - name: Release build and read-only smoke tests
+        shell: pwsh
+        run: |
+          ./build.ps1 -TargetDir "$env:RUNNER_TEMP/build"
+          ./tests/Smoke.ps1 -Binary "$env:RUNNER_TEMP/build/release/SunShift.exe"

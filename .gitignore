@@ -1,0 +1,11 @@
+/target/
+/dist/
+*.pdb
+*.log
+*.user
+/installer/Output/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+

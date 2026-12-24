@@ -1,0 +1,6 @@
+SunShift uses a modified subset of GeoNames cities15000.
+Source: https://download.geonames.org/export/dump/cities15000.zip
+Attribution: GeoNames (https://www.geonames.org/), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The city index contains coordinates and selected local names, with some
+districts grouped into cities. It is not an administrative boundary map.

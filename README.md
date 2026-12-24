@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · Windows 11 x64 · Rust · MIT · 1.0.0
 
-[Download installer](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-setup.exe) · [Portable ZIP](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-portable.zip) · [All downloads and checksums](https://github.com/bo-qian/SunShift/releases/tag/v1.0.0)
+[Download installer](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-setup.exe) · [Portable ZIP](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-portable.zip) · [All downloads](https://github.com/bo-qian/SunShift/releases/tag/v1.0.0)
 
 SunShift changes Windows and supported apps between light and dark themes at sunrise and sunset or at two times you choose. Close the window after setup. Windows Task Scheduler runs SunShift briefly when needed.
 
@@ -20,7 +20,7 @@ SunShift targets Windows 11 x64 and uses a custom Win32 and Direct2D interface. 
 - **Portable ZIP** includes the executable, documentation and licenses. Extract the ZIP to a permanent writable folder.
 - **Single EXE** works on its own. Choose a permanent filename and location before applying a schedule. For the commands below, name it `SunShift.exe`.
 
-Check the file against the matching entry in `SHA256SUMS.txt` with `Get-FileHash .\SunShift.exe -Algorithm SHA256`. Local builds are unsigned. Review the source and build locally if needed.
+The Windows binaries are unsigned. Windows may display a warning when you open them.
 
 ## Set up a schedule
 

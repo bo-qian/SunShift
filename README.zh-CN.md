@@ -4,7 +4,7 @@
 
 [English](README.md) · Windows 11 x64 · Rust · MIT · 1.0.0
 
-[下载安装程序](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-setup.exe) · [便携压缩包](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-portable.zip) · [全部下载及校验值](https://github.com/bo-qian/SunShift/releases/tag/v1.0.0)
+[下载安装程序](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-setup.exe) · [便携压缩包](https://github.com/bo-qian/SunShift/releases/download/v1.0.0/SunShift-v1.0.0-x64-portable.zip) · [全部下载](https://github.com/bo-qian/SunShift/releases/tag/v1.0.0)
 
 SunShift 根据日出日落或自定义时间切换 Windows 系统和应用的深浅外观。应用设置后可以关掉窗口，Windows 任务计划程序会在需要时短暂运行 SunShift。
 
@@ -20,7 +20,7 @@ SunShift 根据日出日落或自定义时间切换 Windows 系统和应用的�
 - **便携压缩包**包含程序、文档和许可证，解压到固定可写目录即可。
 - **单文件版**可独立运行。先将文件移到固定位置再应用计划。下方示例使用文件名 `SunShift.exe`。
 
-可用 PowerShell 的 `Get-FileHash .\SunShift.exe -Algorithm SHA256` 与 `SHA256SUMS.txt` 中对应文件的值核对。本地生成的程序未签名，也可以审阅源码后自行构建。
+Windows 版本未签名，首次打开时系统可能显示安全提示。
 
 ## 开始使用
 

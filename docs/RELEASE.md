@@ -27,7 +27,7 @@ The owner/repository slug is supplied by `SUNSHIFT_REPOSITORY` at build time. Lo
 
 ## Manual publishing
 
-The CI workflow runs checks only. The separate release workflow must be dispatched for an existing version tag matching Cargo.toml. It validates the artifacts before handing them to a limited write-permission job. The release remains a draft. Review the tag, checksums, notes and prerelease flag before publishing. Do not create tags or dispatch the workflow for a local candidate.
+The CI workflow runs checks only. For validation only, dispatch the release workflow with build_only on main. To create a draft, use a tag matching Cargo.toml and leave build_only unchecked. Only the installer, portable ZIP and standalone EXE are attached to the release. The digest manifest stays in the build artifacts. It validates the artifacts before handing them to a limited write-permission job. The release remains a draft. Review the tag, checksums, notes and prerelease flag before publishing. Do not create tags or dispatch the workflow for a local candidate.
 
 
 Before tagging, update both README version headers and CHANGELOG.md, review private vulnerability reporting settings, then inspect the public source tree. Dependabot checks monthly and groups routine version updates into at most one open pull request each for Cargo and GitHub Actions. Merged branches are automatically deleted. Review each change, regenerate notices as needed and rerun checks.

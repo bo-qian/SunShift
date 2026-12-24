@@ -123,7 +123,7 @@ fn run(args: &[&str]) -> Res<()> {
             let c = read()?;
             let x = themes();
             println!(
-                "SunShift Rust {} | system={} apps={} | saved={} scheduled={}",
+                "SunShift {} | system={} apps={} | saved={} scheduled={}",
                 env!("CARGO_PKG_VERSION"),
                 x[0],
                 x[1],

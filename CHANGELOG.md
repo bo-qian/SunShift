@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 · 2026-12-25 · refreshed downloads
+
+- Show the previous sunset and next sunrise on the night arc, including after midnight.
+- Use SunShift for new installation folders and Start menu shortcuts.
 
 - Update the Windows bindings and compression library. Refresh bundled third-party notices.
 - Upgrade checkout and artifact actions. Group routine dependency updates monthly by ecosystem.

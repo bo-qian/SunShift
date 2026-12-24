@@ -304,12 +304,14 @@ impl Ui {
             self.color_for_hero(),
             2,
         );
-        for (i, t) in [p.rise, p.set].iter().enumerate() {
-            let name = if i == 0 {
-                self.tr("日出", "Sunrise")
-            } else {
-                self.tr("日落", "Sunset")
-            };
+        let sunrise = (self.tr("日出", "Sunrise"), p.rise);
+        let sunset = (self.tr("日落", "Sunset"), p.set);
+        let endpoints = if p.night {
+            [sunset, sunrise]
+        } else {
+            [sunrise, sunset]
+        };
+        for (i, (name, t)) in endpoints.into_iter().enumerate() {
             let tm = t.map_or("--:--".into(), |t| city.time(t, "%H:%M"));
             v.text(
                 [39. + i as f32 * 300., 161., 202., 30.],

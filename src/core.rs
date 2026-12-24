@@ -190,10 +190,19 @@ pub fn plan(c: &Config, now: DateTime<Utc>) -> Plan {
         sky.iter().rev().find(|x| x.0 <= now),
         sky.iter().find(|x| x.0 > now),
     ) {
-        (Some(&(a, l)), Some(&(b, _))) => (
-            !l,
-            (now - a).num_seconds() as f32 / (b - a).num_seconds() as f32,
-        ),
+        (Some(&(a, l)), Some(&(b, next))) if l != next => {
+            // The two captions must describe the same interval as the arc,
+            // even when midnight separates its endpoints.
+            (rise, set) = if l {
+                (Some(a), Some(b))
+            } else {
+                (Some(b), Some(a))
+            };
+            (
+                !l,
+                (now - a).num_seconds() as f32 / (b - a).num_seconds() as f32,
+            )
+        }
         _ => (!light, now.timestamp().rem_euclid(86400) as f32 / 86400.),
     };
     Plan {
@@ -353,6 +362,36 @@ mod tests {
                 assert_ne!(plan(&c, dt - Duration::seconds(1)).light, on);
             }
         }
+    }
+    #[test]
+    fn night_arc_spans_the_same_sunset_and_sunrise_across_midnight() {
+        let c = Config {
+            rise: 30,
+            set: -20,
+            ..Config::default()
+        };
+        let noon = Utc.with_ymd_and_hms(2026, 12, 24, 4, 0, 0).unwrap();
+        let day = plan(&c, noon);
+        let tomorrow = plan(&c, noon + Duration::days(1));
+        let dusk = day.set.unwrap();
+        let dawn = tomorrow.rise.unwrap();
+        assert!(!day.night && !tomorrow.night);
+        assert!(!plan(&c, dusk - Duration::seconds(1)).night);
+        let mut progress = -1.;
+        for t in [
+            dusk,
+            noon + Duration::hours(11),
+            noon + Duration::hours(14),
+            dawn - Duration::seconds(1),
+        ] {
+            let p = plan(&c, t);
+            assert!(p.night && p.pct > progress);
+            assert_eq!((p.set, p.rise), (Some(dusk), Some(dawn)));
+            progress = p.pct;
+        }
+        let sunrise = plan(&c, dawn);
+        assert!(!sunrise.night);
+        assert_eq!((sunrise.rise, sunrise.set), (Some(dawn), tomorrow.set));
     }
     #[test]
     fn dst() {

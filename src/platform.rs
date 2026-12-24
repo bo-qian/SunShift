@@ -179,7 +179,7 @@ fn register(c: &Config) -> Res<()> {
     let id = xml(&user());
     let body = format!(
         r#"<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-<RegistrationInfo><Description>SunShift Rust · appearance schedule</Description></RegistrationInfo>
+<RegistrationInfo><Description>SunShift · appearance schedule</Description></RegistrationInfo>
 <Triggers>{triggers}
 <CalendarTrigger><StartBoundary>{day}T00:02:00</StartBoundary><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger>
 <LogonTrigger><UserId>{id}</UserId></LogonTrigger>

@@ -3,7 +3,7 @@ AppId=BoQian.SunShift.Rust
 AppName=SunShift
 AppVersion={#Version}
 AppPublisher=Bo Qian
-DefaultDirName={localappdata}\Programs\SunShift-Rust
+DefaultDirName={localappdata}\Programs\SunShift
 DisableProgramGroupPage=yes
 DisableDirPage=no
 PrivilegesRequired=lowest
@@ -27,7 +27,7 @@ Source: "{#Source}\SunShift.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Source}\*"; DestDir: "{app}\SunShift-Documentation"; Excludes: "SunShift.exe"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{userprograms}\SunShift (Rust)"; Filename: "{app}\SunShift.exe"; WorkingDir: "{app}"
+Name: "{userprograms}\SunShift"; Filename: "{app}\SunShift.exe"; WorkingDir: "{app}"
 
 [Run]
 Filename: "{app}\SunShift.exe"; Description: "Open SunShift"; Flags: postinstall nowait skipifsilent
@@ -53,6 +53,21 @@ begin
   end;
 end;
 
+function PointsToApp(const Link: String): Boolean;
+var
+  Shell, Shortcut: Variant;
+begin
+  Result := False;
+  if not FileExists(Link) then exit;
+  try
+    Shell := CreateOleObject('WScript.Shell');
+    Shortcut := Shell.CreateShortcut(Link);
+    Result := CompareText(Shortcut.TargetPath, ExpandConstant('{app}\SunShift.exe')) = 0;
+  except
+    Result := False;
+  end;
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Previous, Target: String;
@@ -65,8 +80,11 @@ begin
   if Upgrading then begin
     if CompareText(RemoveBackslashUnlessRoot(Previous), Target) <> 0 then
       Result := 'Upgrade in the original folder. To change folders, uninstall the previous version first.';
-  end else if FileExists(ExpandConstant('{userprograms}\SunShift (Rust).lnk')) then
-    Result := 'The SunShift (Rust) shortcut already exists. Rename it before installing.'
+    if FileExists(ExpandConstant('{userprograms}\SunShift.lnk')) and
+       not PointsToApp(ExpandConstant('{userprograms}\SunShift.lnk')) then
+      Result := 'The SunShift shortcut belongs to another application. Rename it before upgrading.';
+  end else if FileExists(ExpandConstant('{userprograms}\SunShift.lnk')) then
+    Result := 'The SunShift shortcut already exists. Rename it before installing.'
   else if HasContents(Target) then
     Result := 'Choose a separate folder. Choose an empty location to protect existing files.';
 end;
@@ -74,6 +92,9 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var Code: Integer;
 begin
+  if (CurStep = ssPostInstall) and Upgrading and
+     PointsToApp(ExpandConstant('{userprograms}\SunShift (Rust).lnk')) then
+    DeleteFile(ExpandConstant('{userprograms}\SunShift (Rust).lnk'));
   if (CurStep = ssPostInstall) and Upgrading and
      (FileExists(ExpandConstant('{localappdata}\SunShift-Rust\config.json')) or
       FileExists(ExpandConstant('{localappdata}\SunShift-Rust\config.backup.json'))) then

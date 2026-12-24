@@ -30,6 +30,6 @@ The owner/repository slug is supplied by `SUNSHIFT_REPOSITORY` at build time. Lo
 The CI workflow runs checks only. The separate release workflow must be dispatched for an existing version tag matching Cargo.toml. It validates the artifacts before handing them to a limited write-permission job. The release remains a draft. Review the tag, checksums, notes and prerelease flag before publishing. Do not create tags or dispatch the workflow for a local candidate.
 
 
-Before tagging, update both README version headers and CHANGELOG.md, review private vulnerability reporting settings, then inspect the public source tree. Dependabot proposes weekly Cargo and Actions updates. Review each change, regenerate notices as needed and rerun checks.
+Before tagging, update both README version headers and CHANGELOG.md, review private vulnerability reporting settings, then inspect the public source tree. Dependabot checks monthly and groups routine version updates into at most one open pull request each for Cargo and GitHub Actions. Merged branches are automatically deleted. Review each change, regenerate notices as needed and rerun checks.
 
 If distributing a separate source archive, name it SunShift-v{version}-source.zip and append its SHA-256 line to the manifest. Recheck the final folder with ./tests/Package.Tests.ps1 -OutputDir <folder> after adding it. GitHub-generated source archives are separate from manually attached files.

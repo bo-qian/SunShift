@@ -22,7 +22,7 @@ pub fn rect([x, y, w, h]: Box4) -> D2D_RECT_F {
     }
 }
 fn pt(x: f32, y: f32) -> Vector2 {
-    Vector2 { X: x, Y: y }
+    Vector2 { x, y }
 }
 fn rgba(v: u32, a: f32) -> D2D1_COLOR_F {
     D2D1_COLOR_F {

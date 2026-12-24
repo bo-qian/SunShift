@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Update the Windows bindings and compression library. Refresh bundled third-party notices.
+- Upgrade checkout and artifact actions. Group routine dependency updates monthly by ecosystem.
+
 ## 1.0.0 · 2026-12-24
 
 First public release for Windows 11 x64.

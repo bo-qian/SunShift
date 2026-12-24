@@ -51,7 +51,7 @@ fn action(t: &IRegisteredTask) -> Result<(String, String)> {
         let mut args = BSTR::new();
         a.Path(&mut path)?;
         a.Arguments(&mut args)?;
-        Ok((path.to_string(), args.to_string()))
+        Ok((path.display().to_string(), args.display().to_string()))
     }
 }
 pub(super) fn legacy_owner() -> Res<Option<String>> {
@@ -137,7 +137,7 @@ fn matches(t: &IRegisteredTask, c: &Config) -> Result<bool> {
             match ty {
                 TASK_TRIGGER_TIME => {
                     tr.StartBoundary(&mut value)?;
-                    let Ok(at) = DateTime::parse_from_rfc3339(&value.to_string()) else {
+                    let Ok(at) = DateTime::parse_from_rfc3339(&value.display().to_string()) else {
                         return Ok(false);
                     };
                     if at > now {
@@ -149,7 +149,7 @@ fn matches(t: &IRegisteredTask, c: &Config) -> Result<bool> {
                     tr.cast::<IDailyTrigger>()?.DaysInterval(&mut interval)?;
                     tr.StartBoundary(&mut value)?;
                     found[0] = interval == 1
-                        && daily_boundary(&value.to_string(), Local::now().date_naive());
+                        && daily_boundary(&value.display().to_string(), Local::now().date_naive());
                 }
                 TASK_TRIGGER_LOGON => found[1] = true,
                 TASK_TRIGGER_SESSION_STATE_CHANGE => {
@@ -160,7 +160,7 @@ fn matches(t: &IRegisteredTask, c: &Config) -> Result<bool> {
                 }
                 TASK_TRIGGER_EVENT => {
                     tr.cast::<IEventTrigger>()?.Subscription(&mut value)?;
-                    found[3] = event_subscription(&value.to_string());
+                    found[3] = event_subscription(&value.display().to_string());
                 }
                 _ => return Ok(false),
             }

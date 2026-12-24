@@ -454,10 +454,10 @@ pub fn locate(prompt: bool) -> Result<Config> {
     let fix = g
         .GetGeopositionAsyncWithAgeAndTimeout(
             TimeSpan {
-                Duration: if prompt { 0 } else { 3_000_000_000 },
+                duration: if prompt { 0 } else { 3_000_000_000 },
             },
             TimeSpan {
-                Duration: 100_000_000,
+                duration: 100_000_000,
             },
         )?
         .join()?
